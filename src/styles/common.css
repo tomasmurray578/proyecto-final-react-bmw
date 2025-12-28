@@ -1,0 +1,275 @@
+* { box-sizing: border-box; }
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, -apple-system, Arial, sans-serif;
+    color: #1f2937; /* gris oscuro */
+    background-color: #f1f3f5; /* gris claro tipo TP anterior */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+main.section {
+    flex: 1;
+}
+.about{
+    color: #1a1a1a;
+}
+
+.container-narrow { max-width: 900px; margin: 0 auto; padding: 24px; }
+.container-wide { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.section { padding: 56px 0; }
+
+.site-footer { background: #0f172a; color: #e2e8f0; }
+.site-footer p { margin: 0; padding: 16px 0; text-align: center; }
+
+.btn-cta {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#6366f1,#0ea5e9);
+    color: white; text-decoration: none; font-weight: 600;
+    box-shadow: 0 10px 20px rgba(14,165,233,0.35);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+p { line-height: 1.7; }
+
+.fade-in { animation: fadeIn .6s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none; } }
+
+@media (min-width: 1024px) {
+    .section { padding: 72px 0; }
+}
+
+.site-header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+.site-header .navbar {
+    padding: 8px 0; 
+}
+.site-header img {
+    height: 40px;
+    width: auto;
+}
+.navbar-nav {
+    list-style: none; 
+    margin: 0;
+    padding: 0; 
+    display: flex; 
+    gap: 16px;
+}
+
+.navbar-nav .nav-link { text-decoration: none; }
+@media (min-width: 992px) {
+    .navbar-toggler { display: none; }
+}
+/* ===== Responsive (celulares) ===== */
+@media (max-width: 576px) {
+    .container-narrow,
+    .container-wide {
+        padding: 16px;
+    }
+
+    .section {
+        padding: 32px 0;
+    }
+
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.3rem; }
+}
+/* NUEVO */
+.site-footer {
+    padding: 28px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.footer-copy {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.footer-social a:hover {
+    transform: translateY(-1px);
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    background: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Para que el navbar no tape el título cuando navegás por anchors */
+#home, #about, #modelos, #galeria, #contacto {
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    margin: 0 0 10px;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    margin: 0 0 22px;
+    opacity: 0.85;
+}
+
+/* NUEVO Fondo gris global real (por encima de cualquier fondo blanco accidental) */
+body, #root, main {
+    background-color: #c9cacb !important;
+}
+
+@media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row;
+    }
+}
+/* NUEVO */
+.navbar-nav .nav-link {
+    position: relative;
+    padding: 6px 2px;
+    color: #1f2937;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #0f172a;
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background-color: #0f172a;
+    transition: width 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-nav .nav-link-active {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.navbar-nav .nav-link-active::after {
+    width: 100%;
+}
+
+/* ===== Navbar BMW (oscuro) ===== */
+.navbar-bmw {
+    background: #0b1220; /* azul noche/negro */
+}
+
+.navbar-bmw .navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-bmw .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* icono hamburguesa en blanco */
+.navbar-bmw .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* links */
+.navbar-bmw .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* hover */
+.navbar-bmw .navbar-nav .nav-link:hover {
+    color: #ffffff;
+}
+
+/* línea de hover/activo (más BMW: azul suave) */
+.navbar-bmw .navbar-nav .nav-link::after {
+    background-color: #4aa3ff;
+}
+
+/* activo */
+.navbar-bmw .navbar-nav .nav-link-active {
+    color: #ffffff;
+}
+
+/* ===== FORZAR NAVBAR BMW (override Bootstrap) ===== */
+.navbar.navbar-bmw {
+    background-color: #0b1220 !important;
+}
+
+.navbar.navbar-bmw .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.navbar.navbar-bmw .nav-link:hover {
+    color: #ffffff !important;
+}
+
+.navbar.navbar-bmw .nav-link::after {
+    background-color: #4aa3ff !important;
+}
+
+.navbar.navbar-bmw .nav-link-active {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.navbar.navbar-bmw .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.navbar.navbar-bmw .navbar-toggler-icon {
+    filter: invert(1) !important;
+}
